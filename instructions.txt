@@ -1,0 +1,14 @@
+
+Enhance the frontend with a modern, user-friendly design:
+- Keep gradient theme consistent across all pages
+- Improve navbar with better alignment and hover effects
+- Redesign login/signup forms with better spacing and validation UI
+- Improve diet plan page with clean, equal-sized cards (Day 1–7)
+- Add smooth animations and transitions
+- Make everything fully responsive
+- Add loading states and better feedback messages
+- Maintain current functionality but improve UI/UX significantly
+it should look beyond the knowledge and different than now with crazy designs 
+Focus on clean design, responsiveness, and user experience.
+
+Apply these changes to my current code.

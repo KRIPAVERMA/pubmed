@@ -1,0 +1,245 @@
+.study-type-selector {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 32px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.study-type-card {
+  flex: 1;
+  max-width: 400px;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.study-type-btn {
+  width: 100%;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 250, 251, 0.98) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px 16px 0 0;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.study-type-card .study-type-btn.active {
+  border-radius: 16px 16px 0 0;
+}
+
+.study-type-card .study-type-btn:not(.active) {
+  border-radius: 16px;
+}
+
+.verification-checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 250, 251, 0.98) 100%);
+  border: 3px solid;
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  letter-spacing: 0.3px;
+}
+
+.study-type-card:first-child .verification-checkbox-inline {
+  border-color: #10b981;
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+}
+
+.study-type-card:last-child .verification-checkbox-inline {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%);
+  color: #4c1d95;
+}
+
+.verification-checkbox-inline:hover {
+  filter: brightness(0.95);
+  transform: translateY(-2px);
+}
+
+.verification-checkbox-inline input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.verification-checkbox-inline input[type="checkbox"]:checked {
+  animation: pulse 0.3s ease-out;
+}
+
+.study-type-card:first-child .verification-checkbox-inline input[type="checkbox"] {
+  accent-color: #10b981;
+}
+
+.study-type-card:last-child .verification-checkbox-inline input[type="checkbox"] {
+  accent-color: #667eea;
+}
+
+.study-type-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  opacity: 0;
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.study-type-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.study-type-btn:hover:not(:disabled) {
+  background: white;
+  border-color: white;
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.study-type-btn:hover::before {
+  left: 100%;
+}
+
+/* Animal Studies - Green/Teal Theme */
+.study-type-btn:first-child.active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #10b981;
+  box-shadow: 0 8px 28px rgba(16, 185, 129, 0.35);
+  animation: slideIn 0.5s ease-out;
+}
+
+.study-type-btn:first-child.active::before {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+.study-type-btn:first-child.active .study-icon {
+  color: white;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+.study-type-btn:first-child.active .study-title {
+  color: white;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.study-type-btn:first-child.active .study-subtitle {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+}
+
+.study-type-btn:first-child:hover:not(:disabled):not(.active) {
+  border-color: #10b981;
+}
+
+.study-type-btn:first-child:hover:not(:disabled):not(.active) .study-icon {
+  color: #10b981;
+  transform: scale(1.1);
+}
+
+/* Human Studies - Blue/Purple Theme */
+.study-type-btn:last-child.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+  box-shadow: 0 8px 28px rgba(102, 126, 234, 0.35);
+  animation: slideInRight 0.5s ease-out;
+}
+
+.study-type-btn:last-child.active::before {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.study-type-btn:last-child.active .study-icon {
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.study-type-btn:last-child.active .study-title {
+  color: white;
+  font-weight: 800;
+}
+
+.study-type-btn:last-child.active .study-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.study-type-btn:last-child:hover:not(:disabled):not(.active) {
+  border-color: #667eea;
+}
+
+.study-type-btn:last-child:hover:not(:disabled):not(.active) .study-icon {
+  color: #667eea;
+}
+
+.study-type-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.study-icon {
+  font-size: 36px;
+  color: #667eea;
+}
+
+.study-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 4px;
+}
+
+.study-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .study-type-selector {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .study-type-btn {
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  .study-icon {
+    font-size: 30px;
+  }
+
+  .study-title {
+    font-size: 16px;
+  }
+
+  .study-subtitle {
+    font-size: 12px;
+  }
+}

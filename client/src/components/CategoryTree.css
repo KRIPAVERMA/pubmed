@@ -1,0 +1,396 @@
+.category-tree {
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 12px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.category-item {
+  margin-bottom: 12px;
+  animation: slideIn 0.4s ease-out;
+}
+
+.category-header-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-weight: 700;
+  color: #1f2937;
+  flex: 1;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  letter-spacing: 0.2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.category-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.category-header:hover {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.category-header:hover::before {
+  left: 100%;
+}
+
+.category-checkbox {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: var(--card-bg);
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.category-checkbox:hover:not(.disabled) {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.05);
+  transform: scale(1.08);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+}
+
+.category-checkbox.selected {
+  background: var(--primary-gradient);
+  border-color: #667eea;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.category-checkbox.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.category-checkbox .check-icon {
+  font-size: 14px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Study type specific checkbox colors */
+.category-tree.study-animal .category-checkbox.selected,
+.category-tree.study-animal .type-item.selected {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #10b981;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+}
+
+.category-tree.study-animal .category-checkbox:hover:not(.disabled):not(.selected) {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.category-tree.study-animal .type-item:hover:not(.disabled):not(.selected) {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: #10b981;
+}
+
+.category-tree.study-human .category-checkbox.selected,
+.category-tree.study-human .type-item.selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.35);
+}
+
+.category-tree.study-human .category-checkbox:hover:not(.disabled):not(.selected) {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.08);
+}
+
+.category-tree.study-human .type-item:hover:not(.disabled):not(.selected) {
+  background: rgba(102, 126, 234, 0.08);
+  border-color: #667eea;
+}
+
+.category-icon {
+  color: #667eea;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.category-name {
+  font-size: 15px;
+  flex: 1;
+}
+
+.subcategory-list {
+  margin-left: 20px;
+  margin-top: 8px;
+}
+
+.subcategory-item {
+  margin-bottom: 8px;
+}
+
+.subcategory-header-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subcategory-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  color: #374151;
+  flex: 1;
+}
+
+.subcategory-header:hover {
+  background: #fafafa;
+  border-color: #d1d5db;
+}
+
+.subcategory-icon {
+  color: #9ca3af;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+}
+
+.subcategory-name {
+  font-size: 14px;
+  flex: 1;
+}
+
+.type-list {
+  margin-left: 20px;
+  margin-top: 6px;
+}
+
+.type-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.type-item:hover:not(.disabled):not(.selected) {
+  background: #f0f9ff;
+  border-color: #667eea;
+  color: #1f2937;
+}
+
+.type-item.selected {
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.type-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.type-name {
+  flex: 1;
+}
+
+.check-icon {
+  font-size: 14px;
+  color: white;
+}
+
+.loading-text {
+  text-align: center;
+  color: #6b7280;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* Custom scrollbar for category tree */
+.category-tree::-webkit-scrollbar {
+  width: 6px;
+}
+
+.category-tree::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.category-tree::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.category-tree::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom keyword input styles */
+.custom-keyword-btn {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #667eea;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--card-bg);
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.custom-keyword-btn:hover:not(.disabled) {
+  background: #667eea;
+  color: white;
+  transform: scale(1.05);
+}
+
+.custom-keyword-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.custom-keyword-input-wrapper {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  background: #f9fafb;
+  border-radius: 6px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-keyword-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: var(--card-bg);
+}
+
+.custom-keyword-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.custom-keyword-input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.custom-keyword-done-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.custom-keyword-done-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.custom-keyword-done-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Animal study theme for custom keyword button */
+.category-tree.study-animal .custom-keyword-btn {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.category-tree.study-animal .custom-keyword-btn:hover:not(.disabled) {
+  background: #10b981;
+  color: white;
+}
+
+.category-tree.study-animal .custom-keyword-input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.category-tree.study-animal .custom-keyword-done-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.category-tree.study-animal .custom-keyword-done-btn:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
